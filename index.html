@@ -3,224 +3,464 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🐱 Cat Lovers Blog</title>
+<title>🐱 Lazy Cat Blog</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+:root{
+    --primary:#F59E0B;
+    --secondary:#FDBA74;
+    --light:#FFF7ED;
+    --cream:#FEF3C7;
+    --brown:#7C5A3A;
+    --dark:#3D2C1E;
+    --white:#ffffff;
+    --shadow:0 15px 35px rgba(0,0,0,.08);
+    --radius:18px;
+}
+
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:Arial,Helvetica,sans-serif;
+    font-family:"Poppins",sans-serif;
+    scroll-behavior:smooth;
 }
 
 body{
-    background:#f4f4f4;
-    color:#333;
+    background:linear-gradient(#fffaf5,#fff3e7);
+    color:var(--dark);
 }
 
-header{
-    background:#ff9800;
-    color:white;
-    text-align:center;
-    padding:40px 20px;
-}
-
-header h1{
-    font-size:3rem;
-}
+/* NAVBAR */
 
 nav{
-    background:#222;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
     display:flex;
-    justify-content:center;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 8%;
+    box-shadow:0 5px 15px rgba(0,0,0,.05);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:var(--primary);
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
     gap:30px;
-    padding:15px;
 }
 
 nav a{
-    color:white;
     text-decoration:none;
-    font-weight:bold;
+    color:var(--brown);
+    font-weight:600;
+    transition:.3s;
 }
 
 nav a:hover{
-    color:#ff9800;
+    color:var(--primary);
 }
+
+/* HERO */
 
 .hero{
-    height:450px;
-    background:url("https://cataas.com/cat") center/cover;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-}
-
-.hero h2{
-    background:rgba(0,0,0,.6);
-    color:white;
-    padding:20px;
-    border-radius:10px;
-    font-size:2rem;
-}
-
-.container{
-    width:90%;
-    max-width:1200px;
-    margin:auto;
-    padding:40px 0;
-}
-
-.blog-grid{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-    gap:25px;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:50px;
+    padding:80px 8%;
+}
+
+.hero h1{
+    font-size:55px;
+    color:var(--brown);
+    line-height:1.2;
+}
+
+.hero p{
+    margin:25px 0;
+    font-size:18px;
+    line-height:1.8;
+    color:#6b5d52;
+}
+
+.btn{
+    display:inline-block;
+    background:linear-gradient(45deg,var(--primary),#ff8c42);
+    color:white;
+    padding:15px 32px;
+    text-decoration:none;
+    border-radius:40px;
+    transition:.3s;
+    box-shadow:0 10px 20px rgba(245,158,11,.3);
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+}
+
+.hero img{
+    width:100%;
+    border-radius:25px;
+    box-shadow:var(--shadow);
+}
+
+/* SECTION */
+
+.section{
+    padding:80px 8%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:40px;
+    color:var(--brown);
+    margin-bottom:15px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#777;
+    margin-bottom:45px;
+}
+
+/* BLOG GRID */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
 }
 
 .card{
     background:white;
-    border-radius:12px;
+    border-radius:var(--radius);
     overflow:hidden;
-    box-shadow:0 5px 15px rgba(0,0,0,.15);
-    transition:.3s;
+    box-shadow:var(--shadow);
+    transition:.35s;
 }
 
 .card:hover{
-    transform:translateY(-8px);
+    transform:translateY(-10px);
 }
 
 .card img{
     width:100%;
-    height:250px;
+    height:240px;
     object-fit:cover;
 }
 
-.card-content{
-    padding:20px;
+.content{
+    padding:25px;
+}
+
+.tag{
+    display:inline-block;
+    background:var(--cream);
+    color:var(--primary);
+    padding:5px 12px;
+    border-radius:50px;
+    font-size:13px;
+    margin-bottom:15px;
 }
 
 .card h3{
-    margin-bottom:10px;
+    margin-bottom:12px;
 }
 
 .card p{
-    line-height:1.6;
+    color:#666;
+    line-height:1.7;
 }
 
-button{
-    margin-top:15px;
-    padding:10px 18px;
+.card button{
+    margin-top:18px;
     border:none;
-    background:#ff9800;
+    background:var(--primary);
     color:white;
-    border-radius:5px;
+    padding:12px 20px;
+    border-radius:30px;
     cursor:pointer;
+    transition:.3s;
 }
 
-button:hover{
-    background:#e68900;
+.card button:hover{
+    background:#e68600;
 }
+
+/* FACT */
+
+.fact{
+    margin-top:50px;
+    background:white;
+    border-left:8px solid var(--primary);
+    border-radius:18px;
+    padding:25px;
+    font-size:18px;
+    box-shadow:var(--shadow);
+}
+
+/* NEWSLETTER */
+
+.newsletter{
+    margin:80px auto;
+    max-width:900px;
+    background:linear-gradient(45deg,#F59E0B,#FB923C);
+    color:white;
+    padding:50px;
+    border-radius:25px;
+    text-align:center;
+}
+
+.newsletter input{
+    width:70%;
+    max-width:450px;
+    padding:15px;
+    border:none;
+    border-radius:30px;
+    margin-top:20px;
+    outline:none;
+}
+
+.newsletter button{
+    padding:15px 25px;
+    border:none;
+    background:white;
+    color:var(--primary);
+    border-radius:30px;
+    margin-left:10px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+/* FOOTER */
 
 footer{
-    background:#222;
+    background:#4E342E;
     color:white;
+    padding:40px;
     text-align:center;
-    padding:30px;
-    margin-top:40px;
+    margin-top:60px;
 }
 
-#fact{
-    text-align:center;
-    margin:30px;
-    font-size:20px;
-    color:#ff5722;
+/* MOBILE */
+
+@media(max-width:900px){
+
+.hero{
+grid-template-columns:1fr;
+text-align:center;
+}
+
+.hero h1{
+font-size:40px;
+}
+
+nav{
+flex-direction:column;
+gap:15px;
+}
+
+nav ul{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.newsletter input{
+width:100%;
+margin-bottom:15px;
+}
+
+.newsletter button{
+margin-left:0;
+}
+
 }
 </style>
 </head>
 
 <body>
 
-<header>
-<h1>🐱 Cat Lovers Blog</h1>
-<p>Everything About Cute Cats</p>
-</header>
-
 <nav>
-<a href="#">Home</a>
-<a href="#">Breeds</a>
-<a href="#">Gallery</a>
-<a href="#">Tips</a>
-<a href="#">Contact</a>
+<div class="logo">🐾 CozyCat</div>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">Blog</a></li>
+<li><a href="#">Gallery</a></li>
+<li><a href="#">Tips</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
 </nav>
 
 <section class="hero">
-<h2>Welcome to the World of Cats 🐾</h2>
+
+<div>
+
+<h1>Life is Better With Cats ❤️</h1>
+
+<p>
+Discover adorable cat stories, helpful pet care tips,
+interesting facts, and beautiful feline photography in one
+cozy place.
+</p>
+
+<a href="#blogs" class="btn">Explore Articles</a>
+
+</div>
+
+<img id="heroImage" src="https://cataas.com/cat" alt="Cute Cat">
+
 </section>
 
-<div class="container">
+<section class="section" id="blogs">
 
-<h2 style="text-align:center;margin-bottom:30px;">Latest Posts</h2>
+<h2 class="section-title">Latest Cat Stories</h2>
 
-<div class="blog-grid">
+<p class="subtitle">
+Fresh articles for every cat lover.
+</p>
+
+<div class="grid">
 
 <div class="card">
+
 <img src="https://cataas.com/cat?1">
-<div class="card-content">
-<h3>Why Cats Sleep So Much</h3>
-<p>Cats sleep between 12 and 16 hours a day. Their bodies are designed to conserve energy for hunting and playing.</p>
-<button onclick="alert('Cats spend around 70% of their lives sleeping!')">Read More</button>
+
+<div class="content">
+
+<span class="tag">Cat Care</span>
+
+<h3>Why Cats Sleep All Day</h3>
+
+<p>
+Cats naturally sleep between 12–16 hours daily to conserve
+energy. Their sleeping habits come from their wild hunting instincts.
+</p>
+
+<button onclick="showFact()">Read More</button>
+
 </div>
+
 </div>
 
 <div class="card">
+
 <img src="https://cataas.com/cat?2">
-<div class="card-content">
-<h3>Best Foods for Cats</h3>
-<p>A healthy cat diet includes high-quality protein, fresh water, and balanced nutrition for every stage of life.</p>
-<button onclick="alert('Always consult your veterinarian before changing your cat\\'s diet.')">Read More</button>
+
+<div class="content">
+
+<span class="tag">Nutrition</span>
+
+<h3>Healthy Foods For Cats</h3>
+
+<p>
+Protein-rich diets and fresh water help your furry friend
+stay healthy, active and playful throughout life.
+</p>
+
+<button onclick="showFact()">Read More</button>
+
 </div>
+
 </div>
 
 <div class="card">
+
 <img src="https://cataas.com/cat?3">
-<div class="card-content">
-<h3>Fun Cat Facts</h3>
-<p>Cats can rotate their ears 180 degrees and have over 20 muscles controlling their ears!</p>
+
+<div class="content">
+
+<span class="tag">Fun Facts</span>
+
+<h3>Did You Know?</h3>
+
+<p>
+Every cat has a unique nose print, just like a human
+fingerprint. Their whiskers also help measure narrow spaces.
+</p>
+
 <button onclick="showFact()">Show Fact</button>
+
 </div>
+
 </div>
 
 </div>
 
-<div id="fact"></div>
+<div class="fact" id="fact">
+🐱 Click any button above to discover a random cat fact!
+</div>
+
+</section>
+
+<div class="newsletter">
+
+<h2>Join Our Cat Lovers Community</h2>
+
+<p style="margin-top:15px;">
+Get weekly cat stories and adorable photos directly in your inbox.
+</p>
+
+<div style="margin-top:25px;">
+<input type="email" placeholder="Enter your email">
+<button onclick="subscribe()">Subscribe</button>
+</div>
 
 </div>
 
 <footer>
-<h3>🐾 Cat Lovers Blog</h3>
-<p>Made with ❤️ for Cat Lovers</p>
+
+<h2>🐾 CozyCat Blog</h2>
+
+<p style="margin-top:15px;">
+Made with ❤️ for Cat Lovers Around the World
+</p>
+
 </footer>
 
 <script>
 
 const facts=[
-"Cats have five toes on their front paws and four on the back.",
+"Cats spend nearly 70% of their lives sleeping.",
+"Cats can jump six times their body length.",
 "A group of kittens is called a kindle.",
-"The oldest known pet cat existed over 9,500 years ago.",
-"Cats can jump up to six times their body length.",
-"A cat's nose print is unique, just like a fingerprint.",
-"Cats use their whiskers to measure spaces before squeezing through them.",
-"Most adult cats meow primarily to communicate with humans."
+"Cats use their whiskers to measure narrow spaces.",
+"Every cat's nose print is unique.",
+"Cats can rotate their ears 180 degrees.",
+"Cats communicate with humans using different meows."
 ];
 
 function showFact(){
-    const random=Math.floor(Math.random()*facts.length);
-    document.getElementById("fact").innerHTML=
-    "🐱 <b>Cat Fact:</b> "+facts[random];
+
+const random=Math.floor(Math.random()*facts.length);
+
+document.getElementById("fact").innerHTML=
+"🐱 <strong>Cat Fact:</strong> "+facts[random];
+
+}
+
+function subscribe(){
+
+alert("🎉 Thanks for subscribing to CozyCat!");
+
 }
 
 setInterval(()=>{
-    document.querySelector(".hero").style.backgroundImage=
-    `url("https://cataas.com/cat?${Date.now()}")`;
+
+document.getElementById("heroImage").src="https://cataas.com/cat?"+Date.now();
+
 },8000);
 
 </script>
